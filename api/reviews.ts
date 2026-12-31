@@ -7,7 +7,7 @@ import type { Kind, Review } from '../src/reviewTypes.js';
 // this looks it up and saves it back to the row, so it can be corrected there.
 //
 // Settings (Vercel > Settings > Environment Variables):
-//   NOTION_TOKEN       secret of a Notion integration the table is shared with
+//   NOTION_TOKEN       API token of a Notion connection that can open the table
 //   NOTION_REVIEWS_DB  id of the table (the 32 characters in its link)
 //   TMDB_TOKEN         optional, TMDB "API Read Access Token", for film posters
 
@@ -64,6 +64,13 @@ async function readTable(databaseId: string) {
     return pages;
 }
 
+// Pictures from public/posters are linked by their full address in Notion. Load
+// them from whichever copy of the site is open, so previews show them too.
+function posterLink(url: string) {
+    const own = url.match(/^https:\/\/(?:www\.)?itsmichael\.dev(\/posters\/.+)$/);
+    return own ? own[1] : url.startsWith('https://') ? url : '';
+}
+
 function toReview({ id, properties: p }: NotionPage): Review {
     const kind = (p.Type?.select?.name ?? '').toLowerCase().replace(/s$/, '');
     const rating = p.Rating?.number ?? null;
@@ -76,7 +83,7 @@ function toReview({ id, properties: p }: NotionPage): Review {
         rating: rating === null ? null : Math.max(0, Math.min(10, rating)),
         review: text(p.Review?.rich_text),
         recommended: p.Recommended?.checkbox ?? false,
-        poster: p.Poster?.url?.startsWith('https://') ? p.Poster.url : '',
+        poster: posterLink(p.Poster?.url ?? ''),
     };
 }
 
