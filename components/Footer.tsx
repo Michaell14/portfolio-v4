@@ -1,11 +1,10 @@
-import "../src/App.css"
-
-function Footer() {
+function Footer({ children }: { children?: React.ReactNode }) {
     return (
-        <div className='justify-between mt-60 pb-20 text-center'>
-            <p className='text-gray-500 text-xs secondary-font'>© {new Date().getFullYear()} Michael L.</p>
-        </div>
-    )
+        <footer className="site-footer">
+            <span>© {new Date().getFullYear()} Michael L.</span>
+            {children}
+        </footer>
+    );
 }
 
 export default Footer;
