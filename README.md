@@ -9,7 +9,7 @@ npm run dev
 
 ## Editing the home page
 
-The text is in `components/Profile.tsx`, and what shows on hover is in `components/ImageToolTip.tsx`.
+The text is in `src/App.tsx`. Wrap a phrase in `<Word>` to underline it, and give it a `peek` to show a photo on hover. The photos are listed in `components/PeekStage.tsx`, and the small ones beside the words are in `public/assets/thumbs`.
 
 ## Reviews
 

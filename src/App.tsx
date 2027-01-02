@@ -1,57 +1,57 @@
-import { useEffect } from 'react';
+import DotFlower from '../components/DotFlower';
 import Footer from '../components/Footer';
 import Header from '../components/Header';
-import Profile from '../components/Profile';
+import PeekStage from '../components/PeekStage';
+import Say from '../components/Say';
+import Word from '../components/Word';
 import usePage from '../components/usePage';
 import './App.css'
 
-// Images behind the ImageToolTip hovers. None of them are needed to paint the
-// page, so they're fetched once the browser is idle rather than up front.
-// Absolute paths so they resolve the same regardless of the current route.
-const imagesToPreload = [
-    '/assets/me.webp',
-    '/assets/climbing.webp',
-    '/assets/travel.webp',
-    '/assets/kensho.webp',
-    '/assets/robinhood.webp',
-    '/assets/saigon.webp',
-];
+const thumb = (name: string) => `/assets/thumbs/${name}.webp`;
 
 function App() {
     usePage('Michael Li');
 
-    useEffect(() => {
-        const warm = () => {
-            imagesToPreload.forEach((imageSrc) => {
-                const img = new Image();
-                img.src = imageSrc;
-            });
-        };
-
-        // Safari only picked up requestIdleCallback in 16.4, so keep a fallback.
-        if (typeof window.requestIdleCallback === 'function') {
-            const handle = window.requestIdleCallback(warm, { timeout: 3000 });
-            return () => window.cancelIdleCallback(handle);
-        }
-        const handle = window.setTimeout(warm, 1500);
-        return () => window.clearTimeout(handle);
-    }, []);
-
     return (
-        <>
-            <div className='relative overflow-hidden px-6 md:px-10 lg:px-0'>
-                <div className='max-w-7xl mx-auto px-0 sm:px-8 mt-10 '>
-                    <Header />
-                    <Profile />
-                    <Footer />
-                    {/* Sized by width on phones and capped by page height from sm up. Only one
-                        dimension is ever fixed, so the browser keeps the image's aspect ratio
-                        instead of squashing it against preflight's img max-width: 100%. */}
-                    <img src="home_ex/flower.webp" alt="ascii-animation" loading="lazy" className='absolute bottom-0 right-0 z-[-1] w-full h-auto sm:w-auto sm:max-h-[45%]' />
-                </div>
-            </div >
-        </>
-    )
+        <PeekStage>
+            <div className="page home">
+                <Header />
+                <main>
+                    <Say as="h1" className="say-hello" shape="triangle">
+                        Hey, I'm <Word peek="me" thumb={thumb('me')}>Michael</Word>.
+                    </Say>
+
+                    <Say className="say-now" shape="circle">
+                        I'm studying <strong>CS</strong> (w/ Design + Math) at <strong>UPenn</strong>, and currently building products from 0→1 through{' '}
+                        <Word to="https://eighteen.design" thumb="/assets/fourteen-logo.svg" thumbShape="logo">Eighteen</Word>.
+                    </Say>
+                    <Say className="say-now" shape="square">
+                        You can find me <Word peek="climbing" thumb={thumb('climbing')}>falling off walls</Word>,{' '}
+                        <Word peek="travel" thumb={thumb('travel')}>exploring new places</Word>,{' '}
+                        <Word peek="movies" thumb={thumb('movies')} thumbShape="poster" to="/reviews">watching movies</Word>, and{' '}
+                        <Word peek="learn">learning a lot</Word>!
+                    </Say>
+
+                    <div className="before">
+                        <Say className="say-before" shape="triangle">
+                            <strong>Previously,</strong> I developed software at <Word peek="robinhood" thumb={thumb('robinhood')}>Robinhood</Word>,{' '}
+                            <Word peek="kensho" thumb={thumb('kensho')}>Kensho Technologies</Word>, <strong>Wealth.com</strong>, and <strong>Verizon</strong>, and interned abroad in{' '}
+                            <Word peek="saigon" thumb={thumb('saigon')}>{'Ho\u00a0Chi\u00a0Minh City, Vietnam'}</Word>.
+                        </Say>
+                        <Say className="say-before" shape="circle">
+                            I also managed logistics for <Word to="https://www.instagram.com/pennapps/?hl=en">PennApps</Word>, the nation's first student-run college hackathon, and directed{' '}
+                            <Word to="https://www.instagram.com/codedaydc/">Codeday DC</Word> (3x), a hackathon for highschoolers in the DC area.
+                        </Say>
+                        <Say className="say-before" shape="square">
+                            I practiced <Word to="https://www.google.com/search?q=Sanda+martial+arts">Sanda</Word> for 7-8 years; now I love watching UFC and MMA.
+                        </Say>
+                    </div>
+                </main>
+                <DotFlower />
+                <Footer />
+            </div>
+        </PeekStage>
+    );
 }
 
 export default App

@@ -1,14 +1,14 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import Footer from '../../components/Footer';
+import Header from '../../components/Header';
 import Poster from '../../components/Poster';
-import ReviewsFooter from '../../components/ReviewsFooter';
-import ReviewsHeader from '../../components/ReviewsHeader';
 import Score from '../../components/Score';
 import Shape from '../../components/Shape';
 import { SHAPES } from '../../components/shapes';
 import usePage from '../../components/usePage';
 import { KINDS, useReviews } from '../reviews';
 import type { Kind, Review } from '../reviewTypes';
-import './Reviews.css'
+import '../App.css'
 
 type Column = 'title' | 'kind' | 'year' | 'rating';
 
@@ -122,7 +122,7 @@ function Reviews() {
 
     return (
         <div className="page reviews">
-            <ReviewsHeader />
+            <Header />
             <main>
                 <div className="reviews-intro">
                     <h1>Reviews</h1>
@@ -226,12 +226,12 @@ function Reviews() {
                     </>
                 )}
             </main>
-            <ReviewsFooter>
+            <Footer>
                 {all?.some((r) => r.poster.startsWith('https://image.tmdb.org/')) && (
                     // TMDB asks for this wording wherever its data is used.
                     <span>This product uses the <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a> API but is not endorsed or certified by TMDB.</span>
                 )}
-            </ReviewsFooter>
+            </Footer>
         </div>
     );
 }
