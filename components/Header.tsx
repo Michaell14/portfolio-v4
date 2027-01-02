@@ -1,50 +1,27 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import Shape from './Shape';
+import "../src/App.css"
 
-const EMAIL = 'limichael319@gmail.com';
-
-// Copies the address on click. If the browser won't allow that, it shows the
-// address instead so it can still be read or selected.
-function EmailButton() {
-    const [label, setLabel] = useState('Email');
-    const timer = useRef<number>(undefined);
-    useEffect(() => () => window.clearTimeout(timer.current), []);
-
-    const copy = async () => {
-        let next = EMAIL;
-        try {
-            await navigator.clipboard.writeText(EMAIL);
-            next = 'Copied';
-        } catch {
-            // Falls through to showing the address.
-        }
-        setLabel(next);
-        window.clearTimeout(timer.current);
-        timer.current = window.setTimeout(() => setLabel('Email'), next === EMAIL ? 8000 : 2400);
-    };
-
-    return <button type="button" onClick={copy} aria-live="polite" title={EMAIL}>{label}</button>;
-}
 
 function Header() {
     return (
-        <header className="site-header">
-            <Link to="/" className="logo" aria-label="Michael Li, home">
-                <Shape name="circle" size={14} />
-                <Shape name="square" size={14} />
-                <Shape name="triangle" size={14} />
-                <span>Michael Li</span>
-            </Link>
-            <nav>
-                <NavLink to="/" end>Home</NavLink>
-                <NavLink to="/reviews">Reviews</NavLink>
-                <a href="https://www.linkedin.com/in/itsmichaelli/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <a href="https://github.com/Michaell14" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <EmailButton />
-            </nav>
-        </header>
-    );
+        <div className='flex flex-row justify-between secondary-font'>
+            <div className="text-sm gap-2 flex flex-col mb-5 w-fit">     
+                <div className="italic text-xs text-gray-500">
+                    <p className="hover:text-gray-700">MICHAEL LI</p>
+                    <p className="hover:text-gray-700"><a href="https://www.instagram.com/michaells19/" target="_blank" rel="noopener noreferrer">@michaells19</a></p>
+                   
+                </div>
+            </div>
+            
+            <div className='text-right w-fit'>
+                <div className="italic text-xs text-gray-500">
+                    <p className="hover:text-gray-700"><a href="https://www.linkedin.com/in/itsmichaelli/" target="_blank" rel="noopener noreferrer">LINKEDIN</a></p>
+                    <p className="hover:text-gray-700"><a href="https://github.com/Michaell14" target="_blank" rel="noopener noreferrer">GITHUB</a></p>
+                    <p className="hover:text-gray-700"><a href="mailto:limichael319@gmail.com">EMAIL</a></p>
+                    {/* <p className="hover:text-gray-700"><a href="https://kaya-app.kayaclimb.com/user/limich19">KAYA</a></p> */}
+                </div>
+            </div>
+        </div>
+    )
 }
 
-export default Header;
+export default Header

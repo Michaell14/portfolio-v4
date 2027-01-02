@@ -9,7 +9,7 @@ npm run dev
 
 ## Editing the home page
 
-The text is in `src/App.tsx`. Wrap a phrase in `<Word>` to underline it, and give it a `peek` to show a photo on hover. The photos are listed in `components/PeekStage.tsx`, and the small ones beside the words are in `public/assets/thumbs`.
+The text is in `components/Profile.tsx`, and what shows on hover is in `components/ImageToolTip.tsx`.
 
 ## Reviews
 
@@ -30,7 +30,7 @@ The text is in `src/App.tsx`. Wrap a phrase in `<Word>` to underline it, and giv
 
 When Year, By or Poster is empty, the site looks the title up (TMDB for movies, AniList for anime and manga, Open Library for books) and saves what it finds to the table. If it picks the wrong one, paste the right link or year over it. It never changes a filled cell.
 
-The first 33 titles use the pictures in `public/posters`.
+The titles in the starter list use the pictures in `public/posters`.
 
 ### Connecting it
 
